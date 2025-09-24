@@ -1,15 +1,19 @@
-const loginForm = document.querySelector('.login-form'),
-signupForm = document.querySelector('.signup-form'),
-backLayer = document.querySelector('.back-layer');
+document.addEventListener("DOMContentLoaded", () => {
+  const loginBtn = document.querySelector(".login button");
+  const signupBtn = document.querySelector(".signup button");
+  const loginForm = document.querySelector(".login-form");
+  const signupForm = document.querySelector(".signup-form");
+  const backLayer = document.querySelector(".back-layer");
 
-document.querySelector('.login button').addEventListener('pointerdown', () => {
-    signupForm.classList.remove('active');
-    loginForm.classList.add('active');
-    backLayer.style.clipPath = '';
-});
+  loginBtn.addEventListener("click", () => {
+    loginForm.classList.add("active");
+    signupForm.classList.remove("active");
+    backLayer.style.clipPath = "inset(0 50% 0 0)";
+  });
 
-document.querySelector('.signup button').addEventListener('pointerdown', () => {
-    loginForm.classList.remove('active');
-    signupForm.classList.add('active');
-    backLayer.style.clipPath = 'inset(0 0 0 50%)';
+  signupBtn.addEventListener("click", () => {
+    signupForm.classList.add("active");
+    loginForm.classList.remove("active");
+    backLayer.style.clipPath = "inset(0 0 0 50%)";
+  });
 });
